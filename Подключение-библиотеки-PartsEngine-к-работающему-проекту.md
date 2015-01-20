@@ -2,4 +2,6 @@
 ```
 LIBS += -L$$PWD/../PartsEngine -lPartsEngine
 INCLUDEPATH += ../PartsEngine/
+DEPENDPATH += $$PWD/../partsEngine
+PRE_TARGETDEPS += $$PWD/../partsEngine/libPartsEngine.a
 ```
