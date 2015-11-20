@@ -1,1 +1,1 @@
-Welcome to the partsEngine wiki!
+Wiki библиотеки вычисления магнитных частиц
