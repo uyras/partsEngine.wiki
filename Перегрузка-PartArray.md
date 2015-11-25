@@ -89,7 +89,7 @@ void SquareLattice::dropSquareLattice(int m, int n, double l, double len, Part *
 
 Однако, в решетках различных типов возможны закономерные состояния, которые приведут систему в минимум намного быстрее чем полный перебор. Приведем пример такой реализации. Для этого перегрузим унаследованный метод PartArray::groundState() и PartArray::maximalState().
 
-```
+```cpp
 StateMachineFree SquareLattice::groundState()
 {
     StateMachineFree oldState = (*state), newState; //сохраняем текущее состояние
@@ -116,7 +116,7 @@ StateMachineFree SquareLattice::groundState()
 }
 ```
 По аналогии перегружаем PartArray::maximalState():
-```
+```cpp
 StateMachineFree SquareLattice::maximalState()
 {
     StateMachineFree oldState = (*state), newState;
@@ -148,7 +148,7 @@ StateMachineFree SquareLattice::maximalState()
 Согласно [формату](https://github.com/uyras/partsEngine/wiki/%D0%A4%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0-%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%BE%D0%B9-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B), в начале файла идут секции основных переменных и частиц. За ее формирование отвечает код основного класса PartArray::save(). Он перезаписывает указанный файл (или создает новый при отсутствии такового).
 Для дописывания просто нужно открыть этот файл в режиме добавления и дописать свои данные.
 В нашем случае, нам необходимо сохранить всего три параметра m,n и l. Определим для них секцию [square] и запишем данные:
-```
+```cpp
 //Сохраняем основную часть файла
     PartArray::save(file);
 
@@ -168,7 +168,7 @@ StateMachineFree SquareLattice::maximalState()
 ```
 ## Загрузка из файла
 В общем случае, механизм загрузки файла определяет тип системы и определяет связанный с ним класс. Следовательно, у каждого типа магнитной системы должно быть свое уникальное имя. Мы его уже задали в конструкторе. Однако, его еще нужно зарегистрировать в файловом загрузчике. Для этого немного изменим конструктор:
-```
+```cpp
 SquareLattice::SquareLattice():
     m(0),
     n(0),
@@ -179,15 +179,17 @@ SquareLattice::SquareLattice():
 }
 ```
 Теперь загрузчик знает что система с именем "squarelattice" связана с классом "SquareLattice", и при загрузке системы нужно звать конструктор именно этого класса. Например, так:
-```
-SquareLattice sys1, *sys2;
+```cpp
+SquareLattice sys1;
 sys1.dropSquareLattice(3,3);
 sys1.save("square.dat");
-sys2 = SysLoader::load("square.dat");
+SquareLattice *sys2 = (SquareLattice*)SysLoader::load("square.dat");
+sys2->save("square2.dat");
+delete sys2;
 ```
 Однако, в данном случае в sys2 не загрузятся m,n и l поля.
 Для этого перегрузим функцию PartArray::load(QString) в своем классе:
-```
+```cpp
 void SquareLattice::load(QString file)
 {
     this->clear(); //чистим систему
