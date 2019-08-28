@@ -1,4 +1,4 @@
-Готовая реализация примера доступна в файлах [squarelattice.h](https://github.com/uyras/partsEngine/blob/master/squarelattice.h) и [squarelattice.cpp](https://github.com/uyras/partsEngine/blob/master/squarelattice.cpp)
+A good example of overload is avaliable in [squarelattice.h](https://github.com/uyras/partsEngine/blob/master/squarelattice.h) and [squarelattice.cpp](https://github.com/uyras/partsEngine/blob/master/squarelattice.cpp)
 
 Для определения нового формата магнитной системы необходимо перегрузить основной класс PartArray.
 Перегрузка класса нужна для описания сложных решеток, их закономерностей и проведения экспериментов над этими решетками.
